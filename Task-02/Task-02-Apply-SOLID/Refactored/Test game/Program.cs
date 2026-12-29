@@ -126,32 +126,24 @@ namespace RDRPG
                             Console.WriteLine("----------------------------");
                             Console.WriteLine("Press Enter to be Warrior and start a game. \nPress any other key to go back to class selection.");
                             k = Console.ReadKey(true);
+                            var message = "Good Luck!";
                             if (k.Key == ConsoleKey.Enter)
                             {
-                                for(int i = 0; i < 5; i++)
-                                {
-                                    Peep.WearI[i] = 0;
-                                }
-                                Peep.HitPoints = Peep.maxHitPoints = 50;
-                                Peep.AddHitpoints = 16;
-                                Peep.tilesTraveled = 0;
-                                Peep.defPoints = 10;
-                                Peep.intPoints = 2;
-                                Peep.accPoints = 5;
-                                Peep.attackPoints = 5;
-                                Peep.Class = 1;
-                                Peep.InventorySpace = 0;
-                                Peep.upgPoints = 0;
-                                Peep.className = "Warrior";
-                                Peep.goldAmount = 0;
-                                Peep.xpAmount = 0;
-                                Peep.maxXpAmount = 35;
-                                Peep.Level = 1;
-                                WasInShop = 0;
-                                Console.Clear();
-                                Console.WriteLine("Good Luck!");
-                                System.Threading.Thread.Sleep(2000);
-                                Console.Clear();
+                               
+                                CharacterClass.clearPersonFromWear(Peep);
+                                
+                                var Points = new PersonPoints {
+                                    healthPoints = 50,
+                                    maxHealthPoints = 50,
+                                    AddHealthpoints = 16,
+                                    MielsTraveling = 0,
+                                    defincePoints = 10,
+                                    intellegencePoints = 2,
+                                    accPoints = 5,
+                                    attackPoints = 5
+                                };
+                                CharacterClass.select(Peep, Points, ClassEnum.Warrior, WasInShop, message);
+
                                 Game();
                             }
                             else
@@ -171,30 +163,23 @@ namespace RDRPG
                             k = Console.ReadKey(true);
                             if (k.Key == ConsoleKey.Enter)
                             {
-                                for (int i = 0; i < 5; i++)
+
+
+                                CharacterClass.clearPersonFromWear(Peep);
+
+                                var Points = new PersonPoints
                                 {
-                                    Peep.WearI[i] = 0;
-                                }
-                                Peep.HitPoints = Peep.maxHitPoints = 40;
-                                Peep.AddHitpoints = 16;
-                                Peep.tilesTraveled = 0;
-                                Peep.defPoints = 5;
-                                Peep.intPoints = 4;
-                                Peep.accPoints = 10;
-                                Peep.attackPoints = 7;
-                                Peep.InventorySpace = 0;
-                                Peep.Class = 2;
-                                Peep.upgPoints = 0;
-                                Peep.className = "Rogue";
-                                Peep.goldAmount = 0;
-                                Peep.xpAmount = 0;
-                                Peep.maxXpAmount = 35;
-                                Peep.Level = 1;
-                                WasInShop = 0;
-                                Console.Clear();
-                                Console.WriteLine("Good Luck!");
-                                System.Threading.Thread.Sleep(2000);
-                                Console.Clear();
+                                    healthPoints = 40,
+                                    maxHealthPoints = 40,
+                                    AddHealthpoints = 16,
+                                    MielsTraveling = 0,
+                                    defincePoints = 5,
+                                    intellegencePoints = 4,
+                                    accPoints = 10,
+                                    attackPoints = 7
+                                };
+                                CharacterClass.select(Peep, Points, ClassEnum.Rogue, WasInShop, message);
+                             
                                 Game();
                             }
                             else
@@ -215,30 +200,22 @@ namespace RDRPG
                             k = Console.ReadKey(true);
                             if (k.Key == ConsoleKey.Enter)
                             {
-                                for (int i = 0; i < 5; i++)
+
+                                CharacterClass.clearPersonFromWear(Peep);
+
+                                var Points = new PersonPoints
                                 {
-                                    Peep.WearI[i] = 0;
-                                }
-                                Peep.HitPoints = Peep.maxHitPoints = 35;
-                                Peep.AddHitpoints = 16;
-                                Peep.tilesTraveled = 0;
-                                Peep.defPoints = 2;
-                                Peep.intPoints = 8;
-                                Peep.accPoints = 10;
-                                Peep.attackPoints = 5;
-                                Peep.InventorySpace = 0;
-                                Peep.Class = 3;
-                                Peep.upgPoints = 0;
-                                Peep.className = "Monk";
-                                Peep.goldAmount = 0;
-                                Peep.xpAmount = 0;
-                                Peep.maxXpAmount = 35;
-                                Peep.Level = 1;
-                                WasInShop = 0;
-                                Console.Clear();
-                                Console.WriteLine("Good Luck!");
-                                System.Threading.Thread.Sleep(2000);
-                                Console.Clear();
+                                    healthPoints = 35,
+                                    maxHealthPoints = 35,
+                                    AddHealthpoints = 16,
+                                    MielsTraveling = 0,
+                                    defincePoints = 2,
+                                    intellegencePoints = 8,
+                                    accPoints = 10,
+                                    attackPoints = 5
+                                };
+                                CharacterClass.select(Peep, Points, ClassEnum.Monk, WasInShop, message);
+
                                 Game();
                             }
                             else
@@ -255,34 +232,28 @@ namespace RDRPG
                             k = Console.ReadKey(true);
                             if (k.Key == ConsoleKey.Enter)
                             {
-                                for (int i = 0; i < 5; i++)
+
+                                CharacterClass.clearPersonFromWear(Peep);
+
+                                var Points = new PersonPoints
                                 {
-                                    Peep.WearI[i] = 0;
-                                }
-                                Peep.HitPoints = Peep.maxHitPoints = 40;
-                                Peep.AddHitpoints = 16;
-                                Peep.tilesTraveled = 100;
-                                Peep.defPoints = 5;
-                                Peep.intPoints = 4;
-                                Peep.accPoints = 10;
-                                Peep.attackPoints = 7;
-                                Peep.InventorySpace = 0;
-                                Peep.Class = 9;
-                                Peep.upgPoints = 0;
-                                Peep.className = "Cheat";
-                                Peep.goldAmount = 50;
-                                Peep.xpAmount = 0;
-                                Peep.maxXpAmount = 35;
-                                Peep.Level = 1;
-                                WasInShop = 0;
+                                    healthPoints = 40,
+                                    maxHealthPoints =40,
+                                    AddHealthpoints = 16,
+                                    MielsTraveling = 100,
+                                    defincePoints = 5,
+                                    intellegencePoints = 4,
+                                    accPoints = 10,
+                                    attackPoints = 7
+                                };
+                                var message = "Happy Hacking!";
+                                CharacterClass.select(Peep, Points, ClassEnum.Cheat, WasInShop, message);
+
                                 for (int i = 0; i < 20; i++)
                                 {
                                     LevelUp();
                                 }
-                                Console.Clear();
-                                Console.WriteLine("Happy Hacking!");
-                                System.Threading.Thread.Sleep(2000);
-                                Console.Clear();
+                               
                                 Game();
                             }
                             else

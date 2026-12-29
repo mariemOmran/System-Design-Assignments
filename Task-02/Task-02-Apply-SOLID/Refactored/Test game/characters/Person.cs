@@ -22,7 +22,7 @@ namespace RDRPG.characters
         public double xpAmount;//current experience amount
         public int Level;
         public double maxXpAmount;// experinece amount to up to the next level
-        public enum ClassEnum = ClassEnum.Warrior;
+        public ClassEnum personClass;
        
         public int EqualDices;//بتحدد هل النردتين طلعوا نفس الرقم أم لا. لو متساويين، اللاعب بيحصل على علاج إضافي.
         public int tilesTraveled; // عدد الخانات اللي قطعها اللاعب، وبتزيد بمجموع النردتين
@@ -42,7 +42,7 @@ namespace RDRPG.characters
 
         public DicProperties dicProperties;
     }
-    public enum Class {
+    public enum ClassEnum {
         Warrior = 1,
         Rogue = 2,
         Monk = 3,

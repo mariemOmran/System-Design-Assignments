@@ -48,6 +48,8 @@
   <ItemGroup>
     <Compile Include="characters\Person.cs" />
     <Compile Include="Data\Data.cs" />
+    <Compile Include="Data\SetUpGame.cs" />
+    <Compile Include="Logic\CharacterClass.cs" />
     <Compile Include="Logic\IPersonManager.cs" />
     <Compile Include="Logic\IShopManager.cs" />
     <Compile Include="Logic\PersonManager.cs" />
