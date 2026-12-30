@@ -1,4 +1,5 @@
 ﻿using RDRPG.characters;
+using RDRPG.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace RDRPG.Logic
 {
-    internal class PersonManager: IPersonManager
+    public class PersonManager: IPersonManager
     {
         public  void AddItem(Person Peep,ItemsShop item)
         {
@@ -29,10 +30,9 @@ namespace RDRPG.Logic
                 Console.ForegroundColor = ConsoleColor.Gray;
             }
         }
-        public void RemoveItem(Person Peep, ItemsShop item)
+        public void RemoveItem(Person Peep, ItemShopTypeEnum itemType)
         {
-            var itemRemoved = Peep.Items.Where(x =>
-            x.ItemN == RDRPG.Data.Data.ItemsInShop[item.ItemsIShop].ItemsIShop).FirstOrDefault();
+            var itemRemoved = Peep.Items.Where(x =>x.ItemType == itemType).FirstOrDefault();
             Peep.Items.Remove(itemRemoved);
             //for (int i = Peep.SelectedItem; i < Peep.InventorySpace - 1; i++)
             //{
@@ -77,5 +77,7 @@ namespace RDRPG.Logic
             }
         }
 
+
+       
     }
 }

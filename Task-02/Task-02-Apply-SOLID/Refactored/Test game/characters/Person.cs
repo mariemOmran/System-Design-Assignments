@@ -1,8 +1,11 @@
-﻿using System;
+﻿using RDRPG.Data;
+using RDRPG.Logic;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static RDRPG.Data.Data;
 
 namespace RDRPG.characters
 {
@@ -50,22 +53,23 @@ namespace RDRPG.characters
     }
     public class InventoryItems //user's bag contain
     {
-        public int ItemN;// like Id
         public string ItemName;
-        public int ItemType;
+        public ItemShopTypeEnum ItemType;
         public int ItemPrice;
     }
 
     public class PartsWearable {
-        public string Wearable;// the place that thing i will wear
-        public int WearI;//have i some thing i wear it ?
+
+        public EquipeType WearType;// the place that thing i will wear
+        //public int WearI;//have i some thing i wear it ?
+
         public string WearName;
     }
     public class ItemsShop {
 
         public int ItemsIShop;//ID
         public string ShopItemName;
-        public int ShopItemType;
+        public ItemShopTypeEnum ShopItemType;
         public int ItemPrice;
     }
 
@@ -73,4 +77,6 @@ namespace RDRPG.characters
         public int firstDice;
         public int secondDice;
     }
-    }
+    
+
+}

@@ -12,7 +12,7 @@ namespace RDRPG.Logic
         public int healthPoints;
         public int maxHealthPoints ;
         public int AddHealthpoints ;
-        public int MielsTraveling ;
+        public int MilesTraveling ;
         public int defincePoints ;
         public int intellegencePoints;
         public int  accPoints ;
@@ -24,7 +24,7 @@ namespace RDRPG.Logic
             person.personClass = Type;
             person.HitPoints = Points.maxHealthPoints = 50;
             person.AddHitpoints = Points.AddHealthpoints;
-            person.tilesTraveled = Points.MielsTraveling;
+            person.tilesTraveled = Points.MilesTraveling;
             person.defPoints = Points.defincePoints;
             person.intPoints = Points.intellegencePoints;
             person.accPoints = Points.accPoints;

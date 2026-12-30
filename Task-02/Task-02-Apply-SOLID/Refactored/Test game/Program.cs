@@ -19,7 +19,8 @@ namespace RDRPG
         static Person Peep = new Person();
         static Enemy BadGuy = new Enemy();
         static Random rnd = new Random();
-        public static IPersonManager myBag = new PersonManager();
+        public static IPersonManager personManager = new PersonManager();
+        public Equipements equipements = new Equipements();
       public static double GetRandomNumber(double minimum, double maximum)
         {
             return rnd.NextDouble() * (maximum - minimum) + minimum;
@@ -136,7 +137,7 @@ namespace RDRPG
                                     healthPoints = 50,
                                     maxHealthPoints = 50,
                                     AddHealthpoints = 16,
-                                    MielsTraveling = 0,
+                                    MilesTraveling = 0,
                                     defincePoints = 10,
                                     intellegencePoints = 2,
                                     accPoints = 5,
@@ -172,7 +173,7 @@ namespace RDRPG
                                     healthPoints = 40,
                                     maxHealthPoints = 40,
                                     AddHealthpoints = 16,
-                                    MielsTraveling = 0,
+                                    MilesTraveling = 0,
                                     defincePoints = 5,
                                     intellegencePoints = 4,
                                     accPoints = 10,
@@ -208,7 +209,7 @@ namespace RDRPG
                                     healthPoints = 35,
                                     maxHealthPoints = 35,
                                     AddHealthpoints = 16,
-                                    MielsTraveling = 0,
+                                    MilesTraveling = 0,
                                     defincePoints = 2,
                                     intellegencePoints = 8,
                                     accPoints = 10,
@@ -240,7 +241,7 @@ namespace RDRPG
                                     healthPoints = 40,
                                     maxHealthPoints =40,
                                     AddHealthpoints = 16,
-                                    MielsTraveling = 100,
+                                    MilesTraveling = 100,
                                     defincePoints = 5,
                                     intellegencePoints = 4,
                                     accPoints = 10,
@@ -703,8 +704,12 @@ namespace RDRPG
                 {
                     Console.WriteLine($"Shop is closed due to lack of items.");
                 }
-                else ListOfItems(ShopItemCount, Peep.ItemsIShop, Peep.ShopItemName, Peep.ShopItemType, Peep.SelectedShop);
+                else {
+                    var selected = (ItemShopTypeEnum)Peep.SelectedItem;
+                    equipements.DisplayItems(selected, WasInShopName);
 
+                }
+               
                 Console.WriteLine($"----------------------------");
                 if (ShopItemCount > 0)
                     Console.WriteLine("Press Enter to buy selected item");
@@ -785,249 +790,6 @@ namespace RDRPG
                 }
             }
         }
-        public static void ListOfItems(int TheAmountOfItems, int[] ItemIDs, string[] ItemName, int[] ItemType, int Selected)
-        {
-            for (int i = 0; i < TheAmountOfItems; i++)
-            {
-                if (ItemIDs[i] == 0)
-                {
-                    Console.Write("");
-                }
-                else
-                {
-                    if(Selected == i)
-                    {
-                        Console.ForegroundColor = ConsoleColor.DarkMagenta;
-                        Console.Write($"[{i + 1}] ");
-                        Console.ForegroundColor = ConsoleColor.Gray;
-                    }
-                    else
-                    {
-                        Console.Write($"[{i + 1}] ");
-                    }
-                    if (ItemIDs[i] == 1) //healing potion
-                    {
-                        ItemName[i] = "Healing potion";
-                        ItemType[i] = 1;
-                        if(WasInShop == 1)
-                        {
-                            Peep.ItemPrice[i] = 10;
-                        }
-                        Console.Write($"{ItemName[i]}");
-                    }
-                    if (ItemIDs[i] == 2) //intelligence book
-                    {
-                        ItemName[i] = "Book of INT";
-                        ItemType[i] = 2;
-                        if (WasInShop == 1)
-                        {
-                            Peep.ItemPrice[i] = 15;
-                        }
-                        Console.Write($"{ItemName[i]}");
-                    }
-                    if (ItemIDs[i] == 3) //Helm
-                    {
-                        ItemName[i] = "Wooden cap";
-                        ItemType[i] = 3;
-                        if (WasInShop == 1)
-                        {
-                            Peep.ItemPrice[i] = 20;
-                        }
-                        Console.Write($"{ItemName[i]}");
-                    }
-                    if (ItemIDs[i] == 4) //Body
-                    {
-                        ItemName[i] = "Wooden trunk";
-                        ItemType[i] = 4;
-                        if (WasInShop == 1)
-                        {
-                            Peep.ItemPrice[i] = 30;
-                        }
-                        Console.Write($"{ItemName[i]}");
-                    }
-                    if (ItemIDs[i] == 5) //Legs
-                    {
-                        ItemName[i] = "Wooden legs";
-                        ItemType[i] = 5;
-                        if (WasInShop == 1)
-                        {
-                            Peep.ItemPrice[i] = 25;
-                        }
-                        Console.Write($"{ItemName[i]}");
-                    }
-                    if (ItemIDs[i] == 6) //Shield
-                    {
-                        ItemName[i] = "Wooden shield";
-                        ItemType[i] = 6;
-                        if (WasInShop == 1)
-                        {
-                            Peep.ItemPrice[i] = 20;
-                        }
-                        Console.Write($"{ItemName[i]}");
-                    }
-                    if (ItemIDs[i] == 7) //Weapon
-                    {
-                        ItemName[i] = "Wooden sword";
-                        ItemType[i] = 7;
-                        if (WasInShop == 1)
-                        {
-                            Peep.ItemPrice[i] = 20;
-                        }
-                        Console.Write($"{ItemName[i]}");
-                    }
-                }
-                if (WasInShopName == 1)
-                {
-                    Console.ForegroundColor = ConsoleColor.Yellow;
-                    Console.WriteLine($" [{Peep.ItemPrice[i]}]");
-                    Console.ForegroundColor = ConsoleColor.Gray;
-                }
-                else Console.WriteLine("");
-            }
-        }
-        public static void HealingPotion()
-        {
-            if (Peep.HitPoints < Peep.maxHitPoints)
-            {
-                Peep.HitPoints = Peep.HitPoints + 20;
-                if (Peep.HitPoints > Peep.maxHitPoints)
-                {
-                    Peep.HitPoints = Peep.maxHitPoints;
-                }
-                var itemShop = RDRPG.Data.Data.ItemsInShop[itemID];
-                myBag.RemoveItem(Peep, itemShop);
-                Inventory();
-            }
-            else
-            {
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine("Your HP is full.");
-                System.Threading.Thread.Sleep(400);
-                Console.ForegroundColor = ConsoleColor.Gray;
-            }
-        }
-        public static void IntelligenceBook()
-        {
-            int IntGainz = rnd.Next(2, 6);
-            Console.ForegroundColor = ConsoleColor.DarkMagenta;
-            Console.WriteLine($"You got {IntGainz} intelligence points.");
-            System.Threading.Thread.Sleep(400);
-            Console.ForegroundColor = ConsoleColor.Gray;
-            Peep.intPoints = Peep.intPoints + IntGainz;
-            var itemShop = RDRPG.Data.Data.ItemsInShop[itemID];
-            myBag.RemoveItem(Peep, itemShop);
-            Inventory();
-        }
-        public static void EquipHelm()
-        {
-            if (Peep.WearI[0] == 0)
-            {
-                if(Peep.ItemName[Peep.SelectedItem] == "Wooden cap")
-                {
-                    Peep.WearName[0] = "Wooden cap";
-                    Peep.defPoints = Peep.defPoints + 3;
-                }
-                Peep.WearI[0] = 1;
-                var itemShop = RDRPG.Data.Data.ItemsInShop[itemID];
-                myBag.RemoveItem(Peep, itemShop);
-                Inventory();
-            }
-            else
-            {
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine("You already have shield equiped");
-                System.Threading.Thread.Sleep(400);
-                Console.ForegroundColor = ConsoleColor.Gray;
-            }
-        }
-        public static void EquipBody()
-        {
-            if (Peep.WearI[1] == 0)
-            {
-                if (Peep.ItemName[Peep.SelectedItem] == "Wooden trunk")
-                {
-                    Peep.WearName[1] = "Wooden trunk";
-                    Peep.defPoints = Peep.defPoints + 5;
-                }
-                Peep.WearI[1] = 1;
-                var itemShop = RDRPG.Data.Data.ItemsInShop[itemID];
-                myBag.RemoveItem(Peep, itemShop);
-                Inventory();
-            }
-            else
-            {
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine("You already have body equiped");
-                System.Threading.Thread.Sleep(400);
-                Console.ForegroundColor = ConsoleColor.Gray;
-            }
-        }
-        public static void EquipLegs()
-        {
-            if (Peep.WearI[2] == 0)
-            {
-                if (Peep.ItemName[Peep.SelectedItem] == "Wooden legs")
-                {
-                    Peep.WearName[2] = "Wooden legs";
-                    Peep.defPoints = Peep.defPoints + 4;
-                }
-                Peep.WearI[2] = 1;
-                var itemShop = RDRPG.Data.Data.ItemsInShop[itemID];
-                myBag.RemoveItem(Peep, itemShop);
-                Inventory();
-            }
-            else
-            {
-                 Console.ForegroundColor = ConsoleColor.Red;
-                 Console.WriteLine("You already have legs equiped");
-                 System.Threading.Thread.Sleep(400);
-                 Console.ForegroundColor = ConsoleColor.Gray;
-            }
-        }
-        public static void EquipShield()
-        {
-            if (Peep.WearI[3] == 0)
-            {
-                if (Peep.ItemName[Peep.SelectedItem] == "Wooden shield")
-                {
-                    Peep.WearName[3] = "Wooden shield";
-                    Peep.defPoints = Peep.defPoints + 4;
-                }
-                Peep.WearI[3] = 1;
-                var itemShop = RDRPG.Data.Data.ItemsInShop[itemID];
-                myBag.RemoveItem(Peep, itemShop);
-                Inventory();
-            }
-            else
-            {
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine("You already have shield equiped");
-                System.Threading.Thread.Sleep(400);
-                Console.ForegroundColor = ConsoleColor.Gray;
-            }
-        }
-        public static void EquipWeapon()
-        {
-            if (Peep.WearI[4] == 0)
-            {
-                if (Peep.ItemName[Peep.SelectedItem] == "Wooden sword")
-                {
-                    Peep.WearName[4] = "Wooden sword";
-                    Peep.attackPoints = Peep.attackPoints + 5;
-                }
-                Peep.WearI[4] = 1;
-                var itemShop = RDRPG.Data.Data.ItemsInShop[itemID];
-                myBag.RemoveItem(Peep, itemShop);
-                Inventory();
-            }
-            else
-            {
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine("You already have weapon equiped");
-                System.Threading.Thread.Sleep(400);
-                Console.ForegroundColor = ConsoleColor.Gray;
-            }
-        }
         public static void ISelected()
         {
             while (true)
@@ -1071,89 +833,36 @@ namespace RDRPG
                 }
                 if (k.Key == ConsoleKey.Enter)
                 {
-                    if(Peep.ItemN[Peep.SelectedItem] == 1)
+
+                  
+                    if (Peep.ItemN[Peep.SelectedItem] == 1)
                     {
-                        HealingPotion();
+                        equipements.HealingPotion(Peep);
                     }
                     else if (Peep.ItemN[Peep.SelectedItem] == 2)
                     {
-                        IntelligenceBook();
+                        equipements.IntelligenceBook(Peep);
+                    } else {
+                        var type = (EquipeType)(Peep.SelectedItem);
+                        var Addeddefince = Data.Data.EquipmentsDefince[(int)(type)];
+                        equipements.WearEquipement(Peep, type, Addeddefince);
                     }
-                    else if (Peep.ItemN[Peep.SelectedItem] == 3)
+                  else
                     {
-                        EquipHelm();
-                    }
-                    else if (Peep.ItemN[Peep.SelectedItem] == 4)
-                    {
-                        EquipBody();
-                    }
-                    else if (Peep.ItemN[Peep.SelectedItem] == 5)
-                    {
-                        EquipLegs();
-                    }
-                    else if (Peep.ItemN[Peep.SelectedItem] == 6)
-                    {
-                        EquipShield();
-                    }
-                    else if (Peep.ItemN[Peep.SelectedItem] == 7)
-                    {
-                        EquipWeapon();
-                    }
-                    else
-                    {
-                        var itemShop = RDRPG.Data.Data.ItemsInShop[itemID];
-                        myBag.RemoveItem(Peep, itemShop);
+                        ItemShopTypeEnum itemType = (ItemShopTypeEnum)itemID;
+                        personManager.RemoveItem(Peep, itemType);
                         Inventory();
                     }
                 }
             }
         }
-        public static void Unequip()
+        public void Unequip()
         {
             if (Peep.InventorySpace <= Peep.MaxInventorySpace)
             {
-                if (Peep.WearI[Peep.SelectedWear] == 1)
-                {
-                    if (Peep.WearName[Peep.SelectedWear] == "Wooden cap")
-                    {
-                        Peep.defPoints = Peep.defPoints - 3;
-                        Peep.WearI[0] = 0;
-                        itemID = 3;
-                        var itemShop = RDRPG.Data.Data.ItemsInShop[itemID];
-                        myBag.AddItem(Peep, itemShop);
-                    }
-                    else if (Peep.WearName[Peep.SelectedWear] == "Wooden trunk")
-                    {
-                        Peep.defPoints = Peep.defPoints - 5;
-                        Peep.WearI[1] = 0;
-                        itemID = 4;
-                        var itemShop = RDRPG.Data.Data.ItemsInShop[itemID];
-                        myBag.AddItem(Peep, itemShop);
-                    }
-                    else if (Peep.WearName[Peep.SelectedWear] == "Wooden legs")
-                    {
-                        Peep.defPoints = Peep.defPoints - 4;
-                        Peep.WearI[2] = 0;
-                        itemID = 5;
-                        Additem();
-                    }
-                    else if (Peep.WearName[Peep.SelectedWear] == "Wooden shield")
-                    {
-                        Peep.defPoints = Peep.defPoints - 1;
-                        Peep.WearI[3] = 0;
-                        itemID = 6;
-                        var itemShop = RDRPG.Data.Data.ItemsInShop[itemID];
-                        myBag.AddItem(Peep, itemShop);
-                    }
-                    else if (Peep.WearName[Peep.SelectedWear] == "Wooden sword")
-                    {
-                        Peep.attackPoints = Peep.attackPoints - 5;
-                        Peep.WearI[4] = 0;
-                        itemID = 7;
-                        var itemShop = RDRPG.Data.Data.ItemsInShop[itemID];
-                        myBag.AddItem(Peep, itemShop);
-                    }
-                }
+                var typeEquipement = (EquipeType)(Peep.SelectedWear);
+                var Addeddefince = Data.Data.EquipmentsDefince[(int)(typeEquipement)];
+                equipements.RemoveWearing(Peep, typeEquipement, Addeddefince);
             }
         }
         public static void Gear()
@@ -1200,7 +909,9 @@ namespace RDRPG
                     }
                     else if(Peep.InventorySpace < Peep.MaxInventorySpace)
                     {
-                        Unequip();
+                        var typeEquipement = (EquipeType)(Peep.SelectedWear);
+                        var Addeddefince = Data.Data.EquipmentsDefince[(int)(typeEquipement)];
+                        equipements.RemoveWearing(Peep, typeEquipement, Addeddefince);
                     }
                     else
                     {
@@ -1253,8 +964,9 @@ namespace RDRPG
                 }
                 else
                 {
-                    ListOfItems(Peep.InventorySpace, Peep.ItemN, Peep.ItemName, Peep.ItemType, Peep.SelectedItem);
-                }
+                    var selected = (ItemShopTypeEnum)Peep.SelectedItem;
+                    equipements.DisplayItems(selected,  WasInShopName);
+               }
                 Console.WriteLine($"----------------------------");
                 if (Peep.InventorySpace > 0)
                 {
@@ -1312,7 +1024,7 @@ namespace RDRPG
                     {
                         itemID = rnd.Next(1, 8);
                         var itemShop = RDRPG.Data.Data.ItemsInShop[itemID];
-                        myBag.AddItem(Peep, itemShop);
+                        personManager.AddItem(Peep, itemShop);
                     }
                 }
                 if (k.Key == ConsoleKey.Enter)
